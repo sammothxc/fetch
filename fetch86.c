@@ -225,7 +225,8 @@ static void info_kmem(void)
         else
             strcpy(v, "none");
     }
-    if (!ioctl(fd, MEM_GETDS, &ds) && !ioctl(fd, MEM_GETUPTIME, &off) &&
+    /* MEM_GETJIFFADDR: the address of jiffies; ELKS dropped its alias MEM_GETUPTIME */
+    if (!ioctl(fd, MEM_GETDS, &ds) && !ioctl(fd, MEM_GETJIFFADDR, &off) &&
         lseek(fd, _MK_LP(ds, off), SEEK_SET) != -1 &&
         read(fd, &jiffies, sizeof(jiffies)) == sizeof(jiffies)) {
         secs = jiffies / HZ;
