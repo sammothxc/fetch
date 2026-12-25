@@ -1,0 +1,52 @@
+.TH FETCH 1
+.SH NAME
+fetch \- show system information with a logo
+.SH SYNOPSIS
+\fBfetch\fR [\fB\-in\fR] [\fB\-c\fR \fIconfig\fR] [\fB\-l\fR \fIlogo\fR] [\fB\-w\fR \fIwidth\fR]
+.SH DESCRIPTION
+\fBfetch\fR prints a logo on the left and the system on the right: the
+ELKS version and build, machine, CPU, memory, XMS, uptime, root disk use,
+shell, terminal and a color bar. The CPU is detected as 8088, 8086, V20,
+V30, 80188, 80186, 80286 or 80386+.
+.PP
+ELKS cannot report the screen width, so 80 columns is assumed. On a
+narrower screen, give the width: the logo then goes above the
+information if they do not fit side by side, and the smaller text logo
+is used unless another is chosen.
+.SH OPTIONS
+.TP 12
+.B \-i
+Show the network address, netmask and gateway. They come from
+\fBktcp\fR on this machine; nothing is sent over the network.
+.TP
+.B \-n
+No color. Color is also off when the output is not a terminal, when
+\fBNO_COLOR\fR is set, or when \fBTERM\fR is dumb.
+.TP
+.BI \-c " config"
+Read \fIconfig\fR instead of /etc/fetch.cfg.
+.TP
+.BI \-l " logo"
+\fBelk\fR, \fBtext\fR, \fBnone\fR, or the path of a text file (up to 20
+lines of 40 characters).
+.TP
+.BI \-w " width"
+The screen width in columns, 20 or more.
+.SH FILES
+.TP 20
+.I /etc/fetch.cfg
+settings, one \fIkey\fR=\fIvalue\fR per line, all optional; lines
+starting with # are ignored
+.PP
+.nf
+logo      elk, text, none, or a file (as \-l)
+color     ANSI color 1-7 (default 3), or off
+host      replaces the machine name
+cpu       replaces the detected CPU
+width     screen width (as \-w), default 80
+network   on to show the address (as \-i), or off
+.fi
+.PP
+For example: color=2
+.SH SEE ALSO
+https://github.com/sammothxc/fetch
