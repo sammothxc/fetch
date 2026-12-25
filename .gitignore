@@ -1,5 +1,5 @@
 # build output
-/fetch86
+/fetch
 *.o
 
 # generated from logo.txt by the Makefile

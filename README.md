@@ -1,4 +1,4 @@
-# fetch86
+# fetch
 
 A small system information fetch for [ELKS](https://github.com/ghaerr/elks), the
 Embedded Linux Kernel Subset for 8086-class machines. It prints an ASCII logo
@@ -12,9 +12,8 @@ The CPU is probed in userland (`cpu.S`) and reports 8088, 8086, V20, V30,
 
 On ELKS systems with EPT:
 ```
-ept install fetch86
+ept install fetch
 ```
-This installs the `fetch` command.
 
 ### Usage
 

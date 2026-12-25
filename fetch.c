@@ -1,5 +1,5 @@
 /*
- * fetch86 - system information fetch for ELKS
+ * fetch - system information fetch for ELKS
  *
  * Prints an ASCII logo on the left and system specs on the right.
  * Installed as /bin/fetch. Optional configuration is read from /etc/fetch.cfg

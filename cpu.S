@@ -1,4 +1,4 @@
-// fetch86 - userland CPU detection for ELKS
+// fetch - userland CPU detection for ELKS
 //
 // int cpu_detect(void);
 //
