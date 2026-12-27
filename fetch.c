@@ -72,6 +72,7 @@ static const char *cpu_names[] = {
 static char logo[MAXLOGO][LOGOW + 1];
 static int logo_lines;
 static int logo_width;
+static int logo_is_elk;         /* built-in elk, drawn in its own colors */
 
 static const char *labels[MAXINFO];
 static char values[MAXINFO][VALW];
@@ -186,6 +187,7 @@ static void load_logo(void)
         perror(cfg_logo);
     } else if (!strcmp(cfg_logo, "text") || (!cfg_logo[0] && screenw < 25 + MININFO))
         builtin = logo_text;
+    logo_is_elk = builtin == logo_elk;
     while (*builtin)
         add_logo_line(*builtin++);
 }
@@ -432,8 +434,48 @@ static void info_colors(void)
     add_info(colorbar)[0] = '\0';
 }
 
+/*
+ * Elk colors. The rows and columns match logo.txt, keep them in step.
+ * Bright colors use 90-97, as the ELKS console drops bold on a color change.
+ */
+#define ELK_ANTLERS 5   /* rows of antlers at the top */
+#define ELK_NOSEROW 9   /* first of 2 rows */
+#define ELK_NOSECOL 9   /* first of 3 columns */
+
+static int elk_color(int row, int col, int ch)
+{
+    if (row < ELK_ANTLERS)
+        return 97;              /* white antlers */
+    if (ch == '@')
+        return 94;              /* blue eyes */
+    if (row >= ELK_NOSEROW && row < ELK_NOSEROW + 2 &&
+        col >= ELK_NOSECOL && col < ELK_NOSECOL + 3)
+        return 91;              /* red nose */
+    return 33;                  /* brown body */
+}
+
+static void print_elk_line(int row, int width)
+{
+    const char *s = row < logo_lines ? logo[row] : "";
+    int col, c, last = 0;
+
+    for (col = 0; s[col] && col < screenw; col++) {
+        if (s[col] != ' ' && (c = elk_color(row, col, s[col])) != last)
+            printf("\033[%dm", last = c);
+        putchar(s[col]);
+    }
+    if (last)
+        printf("\033[0m");
+    for (; col < width; col++)
+        putchar(' ');
+}
+
 static void print_logo_line(int i, int width)
 {
+    if (color && logo_is_elk) {
+        print_elk_line(i, width);
+        return;
+    }
     if (color)
         printf("\033[1;3%dm", color);
     printf("%-*.*s", width, screenw, i < logo_lines ? logo[i] : "");

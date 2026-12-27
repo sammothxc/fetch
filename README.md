@@ -52,6 +52,9 @@ optional; see `fetch.cfg` for a commented example.
 | `width` | Screen width in columns, 20 or more                      | `80`      |
 | `network` | `on` to show the network address, or `off`             | `off`     |
 
+`color` sets the title, labels and any other logo. The built-in elk always has
+its own colors, unless color is off.
+
 ### Credits
 
 The network, narrow screen and `NO_COLOR` support was inspired by
