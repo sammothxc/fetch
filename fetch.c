@@ -81,7 +81,7 @@ static int ninfo;
 static char cfg_logo[64];       /* empty = elk, or text on narrow screens */
 static char cfg_host[VALW];
 static char cfg_cpu[VALW];
-static int color = 3;           /* ANSI color 1-7, 0 = no color */
+static int color = 4;           /* ANSI color 1-7, 0 = no color */
 static int network;             /* show network address */
 static int screenw = 79;        /* usable columns, never print in the last one */
 

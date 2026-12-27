@@ -46,7 +46,7 @@ optional; see `fetch.cfg` for a commented example.
 | Key     | Values                                                   | Default   |
 |---------|----------------------------------------------------------|-----------|
 | `logo`  | `elk`, `text`, `none`, or a full path to a text file     | `elk`, or `text` if narrow |
-| `color` | ANSI color `1`–`7`, or `off`                             | `3`       |
+| `color` | ANSI color `1`–`7`, or `off`                             | `4`       |
 | `host`  | Machine name, replaces the kernel's machine string       | detected  |
 | `cpu`   | CPU description, replaces the detected CPU type          | detected  |
 | `width` | Screen width in columns, 20 or more                      | `80`      |
