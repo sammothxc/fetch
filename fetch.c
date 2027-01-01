@@ -450,7 +450,7 @@ static int elk_color(int row, int col, int ch)
         return 94;              /* blue eyes */
     if (row >= ELK_NOSEROW && row < ELK_NOSEROW + 2 &&
         col >= ELK_NOSECOL && col < ELK_NOSECOL + 3)
-        return 91;              /* red nose */
+        return 33;              /* brown nose; use 91 for red */
     return 33;                  /* brown body */
 }
 
